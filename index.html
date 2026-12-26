@@ -1824,17 +1824,18 @@ button:focus-visible, a:focus-visible { outline:3px solid rgba(206,98,129,.55); 
     const panel = document.getElementById('birthdayMusicPanel');
     const frame = document.getElementById('birthdayMusicFrame');
     const close = document.getElementById('birthdayMusicClose');
-    const videoId = 'sqkzN2Ye_pk';
+    const playSong = () => {
+      frame.src = 'https://www.youtube.com/embed/R6KvmB3XI-E' +
+        '?autoplay=1&controls=1&rel=0&playsinline=1';
+    };
 
     launcher.addEventListener('click', () => {
       panel.classList.add('open');
       panel.setAttribute('aria-hidden', 'false');
       launcher.style.display = 'none';
-      if (!frame.src || !frame.src.includes(videoId)) {
-        frame.src = 'https://www.youtube.com/embed/' + videoId +
-          '?autoplay=1&controls=1&rel=0&playsinline=1';
-      }
+      if (!frame.src) playSong();
     });
+
 
     close.addEventListener('click', () => {
       frame.src = '';
